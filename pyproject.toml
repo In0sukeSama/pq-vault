@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pq-vault"
+version = "0.1.0"
+description = "Hybrid X25519 + ML-KEM-768 file encryptor with optional Ed25519 + ML-DSA-65 signatures."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "R Jagath" }]
+dependencies = [
+    "cryptography>=48",
+    "typer>=0.28,<0.30",
+    "rich>=13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+pq-vault = "pqvault.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
